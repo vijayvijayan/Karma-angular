@@ -1,0 +1,47 @@
+<h1>Add Student</h1>
+
+<form [formGroup]="studentForm" (ngSubmit)="saveStudent()">
+
+  <input hidden formControlName="id">
+
+  <div class="form-group">
+    <label for="name">Name</label>
+    <input type="text" formControlName="name">
+    @if (studentForm.controls.name.touched && studentForm.controls.name.hasError('required')) {
+    <span class="error">Name is required</span>
+  }
+  </div>
+
+  <div class="form-group">
+    <label for="age">Age</label>
+    <input type="number" formControlName="age">
+      @if (studentForm.controls.age.touched && studentForm.controls.age.hasError('required')) {
+    <span class="error">Age is required</span>
+  }
+
+  @if (studentForm.controls.age.touched && studentForm.controls.age.hasError('min')) {
+    <span class="error">Age must be greater than 0</span>
+  }
+  </div>
+
+  <div class="form-group">
+    <label for="country">Country</label>
+    <select formControlName="countryId">
+  <option [ngValue]="null" disabled selected>-Select-</option>
+
+  @for (obj of countries(); track obj.id) {
+    <option [ngValue]="obj.id">
+      {{ obj.countryName }}
+    </option>
+  }
+</select>
+ @if (studentForm.controls.countryId.touched && studentForm.controls.countryId.hasError('min')) {
+    <span class="error">Please select a country</span>
+  }
+  </div>
+
+  <button type="submit" class="save-button">Save</button>
+
+  <a routerLink="/studentList" class="back-button">Back</a>
+
+</form>

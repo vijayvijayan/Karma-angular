@@ -1,0 +1,439 @@
+<app-bread-crumbs
+  [article]="article()">
+</app-bread-crumbs>
+
+
+<section class="blog_area single-post-area section_gap">
+
+  <div class="container">
+
+    <div class="row">
+
+      <div class="col-lg-12 posts-list">
+
+        <!-- Blog -->
+
+        <div class="single-post row">
+
+          <div class="col-lg-12">
+
+            <div
+              class="feature-img"
+              style="text-align: center">
+
+              <img
+                class="img-fluid"
+                [src]="SD_Url.FileUploadPath + blogItem()?.blogImage"
+                alt="">
+
+            </div>
+
+          </div>
+
+
+          <!-- Blog information -->
+
+          <div class="col-lg-3 col-md-3">
+
+            <div class="blog_info text-right">
+
+              <ul class="blog_meta list">
+
+                <li>
+                  <a href="#">
+                    {{ blogItem()?.blogType?.blogTypeName }}
+                    <i class="lnr lnr-book"></i>
+                  </a>
+                </li>
+
+                <li>
+                  <a href="#">
+                    {{ blogItem()?.applicationUser?.fullName }}
+                    <i class="lnr lnr-user"></i>
+                  </a>
+                </li>
+
+                <li>
+                  <a href="#">
+                    {{ blogItem()?.createdDate }}
+                    <i class="lnr lnr-calendar-full"></i>
+                  </a>
+                </li>
+
+                <li>
+                  <a href="#">
+                    {{ blogItem()?.viewCount }} Views
+                    <i class="lnr lnr-eye"></i>
+                  </a>
+                </li>
+
+                <li>
+                  <a href="#">
+                    {{ comments().length }} Comments
+                    <i class="lnr lnr-bubble"></i>
+                  </a>
+                </li>
+
+              </ul>
+
+
+              <ul class="social-links">
+
+                <li>
+                  <a href="#">
+                    <i class="fa fa-facebook"></i>
+                  </a>
+                </li>
+
+                <li>
+                  <a href="#">
+                    <i class="fa fa-twitter"></i>
+                  </a>
+                </li>
+
+                <li>
+                  <a href="#">
+                    <i class="fa fa-github"></i>
+                  </a>
+                </li>
+
+                <li>
+                  <a href="#">
+                    <i class="fa fa-behance"></i>
+                  </a>
+                </li>
+
+              </ul>
+
+            </div>
+
+          </div>
+
+
+          <!-- Blog content -->
+
+          <div class="col-lg-9 col-md-9 blog_details">
+
+            <h2>
+              {{ blogItem()?.blogName }}
+            </h2>
+
+            <p
+              class="excert"
+              [innerHTML]="blogItem()?.blogContent ?? ''">
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <!-- Previous / Next -->
+
+        <div class="navigation-area">
+
+          <div class="row">
+
+            <!-- Previous -->
+
+            <div
+              class="col-lg-6 col-md-6 col-12 nav-left flex-row d-flex justify-content-start align-items-center">
+
+              @if (prevBlogItem(); as prev) {
+
+                <div class="thumb">
+
+                  <a [routerLink]="['/blogdetails', prev.blogId]">
+
+                    <img
+                      class="img-fluid"
+                      [style.width.px]="60"
+                      [style.height.px]="60"
+                      [src]="SD_Url.FileUploadPath + prev.blogImage"
+                      alt="">
+
+                  </a>
+
+                </div>
+
+
+                <div class="arrow">
+
+                  <a [routerLink]="['/blogdetails', prev.blogId]">
+
+                    <span
+                      class="lnr text-white lnr-arrow-left">
+                    </span>
+
+                  </a>
+
+                </div>
+
+
+                <div class="detials">
+
+                  <p>Prev Post</p>
+
+                  <a [routerLink]="['/blogdetails', prev.blogId]">
+
+                    <h4>
+                      {{ prev.blogName }}
+                    </h4>
+
+                  </a>
+
+                </div>
+
+              }
+
+            </div>
+
+
+            <!-- Next -->
+
+            <div
+              class="col-lg-6 col-md-6 col-12 nav-right flex-row d-flex justify-content-end align-items-center">
+
+              @if (nextBlogItem(); as next) {
+
+                <div class="detials">
+
+                  <p>Next Post</p>
+
+                  <a [routerLink]="['/blogdetails', next.blogId]">
+
+                    <h4>
+                      {{ next.blogName }}
+                    </h4>
+
+                  </a>
+
+                </div>
+
+
+                <div class="arrow">
+
+                  <a [routerLink]="['/blogdetails', next.blogId]">
+
+                    <span
+                      class="lnr text-white lnr-arrow-right">
+                    </span>
+
+                  </a>
+
+                </div>
+
+
+                <div class="thumb">
+
+                  <a [routerLink]="['/blogdetails', next.blogId]">
+
+                    <img
+                      class="img-fluid"
+                      [style.width.px]="60"
+                      [style.height.px]="60"
+                      [src]="SD_Url.FileUploadPath + next.blogImage"
+                      alt="">
+
+                  </a>
+
+                </div>
+
+              }
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- Comments -->
+
+        <div class="comments-area">
+
+          <h4>
+            {{ comments().length }} Comments
+          </h4>
+
+          @for (item of comments(); track item.blogCommentId) {
+
+            <app-blog-comment-card
+              [blogCommentItem]="item"
+              (replyClicked)="handleReply($event.senderName, $event.commentId)">
+            </app-blog-comment-card>
+
+          }
+
+        </div>
+
+
+        <!-- Comment form -->
+
+        <div class="comment-form">
+
+          <h4>Leave a Reply</h4>
+
+          <form
+            [formGroup]="commentForm"
+            (ngSubmit)="saveComment()">
+
+
+            <!-- Reply information -->
+
+            @if (selectedParentId() !== 0) {
+
+              <div class="form-group col-lg-12 col-md-12">
+
+                <b>
+                  Replying to @{{ senderName() }}
+                </b>
+
+              </div>
+
+            }
+
+
+            <div class="form-group form-inline">
+
+              <div class="form-group col-lg-6 col-md-6 name">
+
+                <input
+                  type="text"
+                  class="form-control"
+                  formControlName="fullName"
+                  placeholder="Name">
+
+                @if (
+                  commentForm.controls.fullName.touched &&
+                  commentForm.controls.fullName.hasError('required')
+                ) {
+
+                  <p
+                    class="text-danger"
+                    style="margin-bottom: 0">
+
+                    Full Name Required
+
+                  </p>
+
+                }
+
+              </div>
+
+
+              <div class="form-group col-lg-6 col-md-6 email">
+
+                <input
+                  type="email"
+                  class="form-control"
+                  formControlName="emailId"
+                  placeholder="Enter email address">
+
+                @if (
+                  commentForm.controls.emailId.touched &&
+                  commentForm.controls.emailId.hasError('required')
+                ) {
+
+                  <p
+                    class="text-danger"
+                    style="margin-bottom: 0">
+
+                    Email Id Required
+
+                  </p>
+
+                }
+
+                @if (
+                  commentForm.controls.emailId.touched &&
+                  commentForm.controls.emailId.hasError('email')
+                ) {
+
+                  <p
+                    class="text-danger"
+                    style="margin-bottom: 0">
+
+                    Enter a valid email address
+
+                  </p>
+
+                }
+
+              </div>
+
+            </div>
+
+
+            <div class="form-group">
+
+              <input
+                type="text"
+                class="form-control"
+                formControlName="subject"
+                placeholder="Subject">
+
+              @if (
+                commentForm.controls.subject.touched &&
+                commentForm.controls.subject.hasError('required')
+              ) {
+
+                <p
+                  class="text-danger"
+                  style="margin-bottom: 0">
+
+                  Subject Required
+
+                </p>
+
+              }
+
+            </div>
+
+
+            <div class="form-group">
+
+              <textarea
+                class="form-control mb-10"
+                rows="5"
+                formControlName="message"
+                placeholder="Message">
+              </textarea>
+
+              @if (
+                commentForm.controls.message.touched &&
+                commentForm.controls.message.hasError('required')
+              ) {
+
+                <p
+                  class="text-danger"
+                  style="margin-bottom: 0">
+
+                  Message Required
+
+                </p>
+
+              }
+
+            </div>
+
+
+            <button
+              type="submit"
+              class="primary-btn submit_btn">
+
+              Post Comment
+
+            </button>
+
+          </form>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>

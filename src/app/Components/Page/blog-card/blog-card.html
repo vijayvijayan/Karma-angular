@@ -1,0 +1,74 @@
+<article class="row blog_item">
+
+  <div class="col-md-3">
+
+    <div class="blog_info text-right">
+
+      <ul class="blog_meta list">
+
+        <li>
+          <a href="#">
+            {{ blogItem()?.blogTypeName }}
+            <i class="lnr lnr-book"></i>
+          </a>
+        </li>
+
+        <li>
+          <a href="#">
+            {{ blogItem()?.fullName }}
+            <i class="lnr lnr-user"></i>
+          </a>
+        </li>
+
+        <li>
+          <a href="#">
+            {{ formatDate(blogItem()?.createdDate ?? '') }}
+            <i class="lnr lnr-calendar-full"></i>
+          </a>
+        </li>
+
+        <li>
+          <a href="#">
+            {{ blogItem()?.viewCount }} Views
+            <i class="lnr lnr-eye"></i>
+          </a>
+        </li>
+
+      </ul>
+
+    </div>
+
+  </div>
+
+
+  <div class="col-md-9">
+
+    <div class="blog_post">
+
+      <img
+        [src]="SD_Url.FileUploadPath + blogItem()?.blogImage"
+        alt="">
+
+      <div class="blog_details">
+
+        <a [routerLink]="['/blogdetails', blogItem()?.blogId]">
+          <h2>{{ blogItem()?.blogName }}</h2>
+        </a>
+
+        <p>
+          {{ blogItem()?.shortDescription }}
+        </p>
+
+        <a
+          [routerLink]="['/blogdetails', blogItem()?.blogId]"
+          class="white_bg_btn">
+          View More
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</article>

@@ -1,0 +1,96 @@
+<div
+  class="comment-list"
+  [class]="'padding-left-new-' + (comment()?.replyLevel ?? 0)">
+
+  <div class="single-comment justify-content-between d-flex">
+
+    <div class="user justify-content-between d-flex">
+
+      <div class="thumb">
+
+        <img
+          src="/img/blog/user.png"
+          alt="">
+
+      </div>
+
+
+      <div class="desc">
+
+        <h5>
+          <a href="#">
+            {{ comment()?.senderName }}
+          </a>
+        </h5>
+
+
+        <p class="date">
+          {{ comment()?.createdDate }}
+        </p>
+
+
+        <p class="comment">
+          {{ comment()?.message }}
+        </p>
+
+
+        @if (
+          (comment()?.replyCount ?? 0) > 0 &&
+          !comment()?.showReplies
+        ) {
+
+          <a
+            href="javascript:void(0)"
+            (click)="handleReplies()"
+            class="btn-reply text-uppercase">
+
+            View Replies
+            ({{ comment()?.replyCount }})
+
+          </a>
+
+        }
+
+      </div>
+
+    </div>
+
+
+    <div class="reply-btn">
+
+      <a
+        href="javascript:void(0)"
+        (click)="handleReply()"
+        class="btn-reply text-uppercase">
+
+        Reply
+
+      </a>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- Recursive replies -->
+
+@if (
+  comment()?.replies &&
+  comment()?.replies.length > 0
+) {
+
+  @for (
+    item of comment()?.replies;
+    track item.blogCommentId
+  ) {
+
+    <app-blog-comment-card
+      [blogCommentItem]="item"
+      (replyClicked)="replyClicked.emit($event)">
+    </app-blog-comment-card>
+
+  }
+
+}

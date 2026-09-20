@@ -1,0 +1,37 @@
+
+<h1>Students</h1>
+
+<a  routerLink="/studentAdd" class="add-button">Add Student</a>
+
+<table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Age</th>
+                    <th>Country</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @for(obj of students(); track obj.id){
+                    <tr>
+                        <td>{{obj.name}}</td>
+                        <td>{{obj.age}}</td>
+                        <td>{{obj.country?.countryName}}</td>
+                        <td>
+                            <a [routerLink]="['/studentAdd',obj.id]" class="edit">Edit</a>
+                            <a (click)="deleteStudent(obj.id)" class="delete">Delete</a>
+                        </td>
+                    </tr>
+                }
+                @if(students().length==0)
+                {
+                    <tr>
+                        <td colspan="4" style="text-align: center;">
+                            No record found
+                        </td>
+                    </tr>
+                }     
+            </tbody>
+</table>

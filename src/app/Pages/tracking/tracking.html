@@ -1,0 +1,232 @@
+@if (loading()) {
+
+  <app-main-loader></app-main-loader>
+
+} @else {
+
+  <app-bread-crumbs
+    [article]="article()">
+  </app-bread-crumbs>
+
+
+  <!-- Tracking Box Area -->
+
+  <section class="tracking_box_area section_gap">
+
+    <div class="container">
+
+      <div class="tracking_box_inner">
+
+        <p>
+          To track your order please enter your Order ID in the box below
+          and press the "Track" button. This was given to you on your
+          receipt and in the confirmation email you should have received.
+        </p>
+
+
+        <form
+          class="row tracking_form"
+          (submit)="handleTracking($event)"
+        >
+
+          <!-- Order ID -->
+
+          <div class="col-md-12 form-group">
+
+            <input
+              type="text"
+              class="form-control"
+              name="orderId"
+              placeholder="Order ID"
+              [value]="orderId()"
+              (input)="orderId.set($any($event.target).value)"
+            >
+
+            @if (
+              postback() === false &&
+              orderId().trim() === ''
+            ) {
+
+              <p
+                class="text-danger"
+                style="margin-bottom: 0px;"
+              >
+                Order Id Required
+              </p>
+
+            }
+
+          </div>
+
+
+          <!-- Email -->
+
+          <div class="col-md-12 form-group">
+
+            <input
+              type="text"
+              class="form-control"
+              name="emailId"
+              placeholder="Billing Email Address"
+              [value]="emailId()"
+              (input)="emailId.set($any($event.target).value)"
+            >
+
+            @if (
+              postback() === false &&
+              emailId().trim() === ''
+            ) {
+
+              <p
+                class="text-danger"
+                style="margin-bottom: 0px;"
+              >
+                Email Id Required
+              </p>
+
+            }
+
+          </div>
+
+
+          <!-- Track Button -->
+
+          <div class="col-md-12 form-group">
+
+            <button
+              type="submit"
+              class="primary-btn"
+              [disabled]="loading()"
+            >
+              Track Order
+            </button>
+
+          </div>
+
+        </form>
+
+
+        <!-- Order Result -->
+
+        @if (postback()) {
+
+          @if (trackingResult() !== null) {
+
+            <!-- Tracking Indicator -->
+
+            @if (
+              trackingResult()?.orderStatus !==
+              SD_Status.StatusCancelled
+            ) {
+
+              <app-tracking-indicator
+                [orderStatus]="trackingResult()?.orderStatus ?? ''">
+              </app-tracking-indicator>
+
+            }
+
+
+            <!-- Order Details -->
+
+            <div class="order-result-container">
+
+              <div class="order-card">
+
+                <div class="order-header">
+
+                  <h3>
+                    Order Details
+                  </h3>
+
+                  <span class="order-status status-processing">
+                    {{ trackingResult()?.orderStatus }}
+                  </span>
+
+                </div>
+
+
+                <div class="order-body">
+
+                  <div class="order-row">
+
+                    <span class="label">
+                      Request ID:
+                    </span>
+
+                    <span class="value">
+                      {{ trackingResult()?.id }}
+                    </span>
+
+                  </div>
+
+
+                  <div class="order-row">
+
+                    <span class="label">
+                      Order Date:
+                    </span>
+
+                    <span class="value">
+                      {{
+                        trackingResult()?.orderDate
+                        | date:'dd/MM/yyyy'
+                      }}
+                    </span>
+
+                  </div>
+
+
+                  <div class="order-row">
+
+                    <span class="label">
+                      Billing Email:
+                    </span>
+
+                    <span class="value">
+                      {{ trackingResult()?.email }}
+                    </span>
+
+                  </div>
+
+
+                  <div class="order-row">
+
+                    <span class="label">
+                      Current Status:
+                    </span>
+
+                    <span class="value highlight">
+                      {{ trackingResult()?.orderStatus }}
+                    </span>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          } @else {
+
+            <!-- No Result -->
+
+            <div class="order-result-container">
+
+              <h3>
+                No result found
+              </h3>
+
+            </div>
+
+          }
+
+        }
+
+      </div>
+
+    </div>
+
+  </section>
+
+}

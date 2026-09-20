@@ -1,0 +1,379 @@
+<app-bread-crumbs [article]="article()"></app-bread-crumbs>
+<div class="container">
+
+  <div class="row" style="margin-bottom: 20px;">
+
+    <!-- ============================= -->
+    <!-- Sidebar Categories             -->
+    <!-- ============================= -->
+
+    <div class="col-xl-3 col-lg-4 col-md-5">
+
+      <div class="sidebar-categories">
+
+        <div class="head">
+          Browse Categories
+        </div>
+
+        <ul class="main-categories">
+
+          @for (category of categories(); track category.shopCategoryId) {
+
+            <li class="main-nav-list">
+
+              <a
+                data-toggle="collapse"
+                [href]="'#a' + category.shopCategoryId"
+                aria-expanded="false"
+                [attr.aria-controls]="'a' + category.shopCategoryId"
+              >
+
+                <span class="lnr lnr-arrow-right"></span>
+
+                {{ category.shopCategoryName }}
+
+                <span class="number">
+                  ({{ category.shopProductCount }})
+                </span>
+
+              </a>
+
+
+              <ul
+                class="collapse"
+                [id]="'a' + category.shopCategoryId"
+              >
+
+                @for (
+                  subCategory of getSubCategories(category.shopCategoryId);
+                  track subCategory.shopSubCategoryId
+                ) {
+
+                  <li class="main-nav-list child">
+
+                    <a
+                      [routerLink]="[
+                        '/shopproduct',
+                        subCategory.shopSubCategoryId
+                      ]"
+                    >
+
+                      {{ subCategory.shopSubCategoryName }}
+
+                      <span class="number">
+                        ({{ subCategory.shopProductCount }})
+                      </span>
+
+                    </a>
+
+                  </li>
+
+                }
+
+              </ul>
+
+            </li>
+
+          }
+
+        </ul>
+
+      </div>
+
+    </div>
+
+
+    <!-- ============================= -->
+    <!-- Product Area                   -->
+    <!-- ============================= -->
+
+    <div class="col-xl-9 col-lg-8 col-md-7">
+
+
+      @if (products().length > 0) {
+
+        <!-- ============================= -->
+        <!-- Filter Bar                     -->
+        <!-- ============================= -->
+
+        <div class="filter-bar d-flex flex-wrap align-items-center">
+
+          <!-- Sorting -->
+
+          <div class="sorting">
+
+            <select
+              class="sort form-control"
+              [value]="sort()"
+              (change)="handleFilterWithSort($any($event.target).value)"
+            >
+
+              <option value="default">
+                Default sorting
+              </option>
+
+              <option value="newest">
+                Newest first
+              </option>
+
+              <option value="price_asc">
+                Price: Low to High
+              </option>
+
+              <option value="price_desc">
+                Price: High to Low
+              </option>
+
+              <option value="name_asc">
+                Name: A to Z
+              </option>
+
+              <option value="name_desc">
+                Name: Z to A
+              </option>
+
+            </select>
+
+          </div>
+
+
+          <!-- Page Size -->
+
+          <div class="sorting mr-auto">
+
+            <select
+              class="pageSize form-control"
+              [value]="pageSize()"
+              (change)="handleFilterWithPageSize($any($event.target).value)"
+            >
+
+              <option value="12">
+                Show 12
+              </option>
+
+              <option value="24">
+                Show 24
+              </option>
+
+              <option value="36">
+                Show 36
+              </option>
+
+              <option value="48">
+                Show 48
+              </option>
+
+            </select>
+
+          </div>
+
+
+          <!-- Top Pagination -->
+
+          <div
+            class="pagination"
+            style="float: right;"
+          >
+
+            <!-- Previous -->
+
+            <a
+              class="page-item"
+              [class.pagination-disabled]="page() === 1"
+              [class.prev-arrow]="page() > 1"
+              (click)="previousPage()"
+            >
+              <i class="fa fa-long-arrow-left"></i>
+            </a>
+
+
+            <!-- Page Numbers -->
+
+            @for (p of getPages(); track p) {
+
+              <a
+                class="page-item"
+                [class.active]="p === page()"
+                (click)="goToPage(p)"
+              >
+                {{ p.toString().padStart(2, '0') }}
+              </a>
+
+            }
+
+
+            <!-- Next -->
+
+            <a
+              class="page-item"
+              [class.pagination-disabled]="page() === totalPages()"
+              [class.next-arrow]="page() < totalPages()"
+              (click)="nextPage()"
+            >
+              <i class="fa fa-long-arrow-right"></i>
+            </a>
+
+          </div>
+
+        </div>
+
+
+        <!-- ============================= -->
+        <!-- Products                       -->
+        <!-- ============================= -->
+
+        <section class="lattest-product-area pb-40 category-list">
+
+          <div class="row">
+
+            @for (product of products(); track product.shopProductId) {
+
+              <div class="col-lg-4 col-md-6">
+
+                <div class="single-product">
+
+                  <a
+                    [routerLink]="[
+                      '/productdetails',
+                      product.shopProductId
+                    ]"
+                  >
+
+                    <img
+                      class="img-fluid"
+                      [src]="SD_Url.FileUploadPath + product.productImage"
+                      alt=""
+                    >
+
+                  </a>
+
+
+                  <div class="product-details">
+
+                    <h6>
+
+                      <a
+                        [routerLink]="[
+                          '/productdetails',
+                          product.shopProductId
+                        ]"
+                      >
+                        {{ product.productName }}
+                      </a>
+
+                    </h6>
+
+
+                    <div class="price">
+
+                      <h6>
+                        ${{ product.productSellingPrice?.toFixed(2) }}
+                      </h6>
+
+                      <h6 class="l-through">
+                        ${{ product.productPrice?.toFixed(2) }}
+                      </h6>
+
+                    </div>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+            }
+
+          </div>
+
+        </section>
+
+
+        <!-- ============================= -->
+        <!-- Bottom Pagination              -->
+        <!-- ============================= -->
+
+        <div
+          class="filter-bar flex-wrap align-items-center"
+          style="margin-bottom: 100px; display: flow-root;"
+        >
+
+          <div class="mr-auto shop-product-pagination">
+
+            <div
+              class="pagination"
+              style="float: right;"
+            >
+
+              <!-- Previous -->
+
+              <a
+                class="page-item"
+                [class.pagination-disabled]="page() === 1"
+                [class.prev-arrow]="page() > 1"
+                (click)="previousPage()"
+              >
+                <i class="fa fa-long-arrow-left"></i>
+              </a>
+
+
+              <!-- Page Numbers -->
+
+              @for (p of getPages(); track p) {
+
+                <a
+                  class="page-item"
+                  [class.active]="p === page()"
+                  (click)="goToPage(p)"
+                >
+                  {{ p.toString().padStart(2, '0') }}
+                </a>
+
+              }
+
+
+              <!-- Next -->
+
+              <a
+                class="page-item"
+                [class.pagination-disabled]="page() === totalPages()"
+                [class.next-arrow]="page() < totalPages()"
+                (click)="nextPage()"
+              >
+                <i class="fa fa-long-arrow-right"></i>
+              </a>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      }
+
+      @else {
+
+        <div class="empty-products-wrapper">
+
+          <div class="no-products">
+
+            <h3>
+              No Products Found
+            </h3>
+
+            <p>
+              We couldn't find any products in this category.
+              Please try browsing other categories or check back later.
+            </p>
+
+          </div>
+
+        </div>
+
+      }
+
+    </div>
+
+  </div>
+
+</div>

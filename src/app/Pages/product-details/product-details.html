@@ -1,0 +1,896 @@
+@if (
+  productLoading() ||
+  photoGalleryLoading() ||
+  articleLoading() ||
+  productRatingLoading()
+) {
+
+  <app-main-loader></app-main-loader>
+
+} @else {
+
+  <!-- ================= Banner Area ================= -->
+
+  <app-bread-crumbs
+    [article]="article()">
+  </app-bread-crumbs>
+
+
+  <!-- ================= Single Product Area ================= -->
+
+  <div class="product_image_area">
+
+    <div class="container">
+
+      <div class="row s_product_inner">
+
+
+        <!-- ================= Product Images ================= -->
+
+        <div class="col-lg-6">
+
+          <!-- Main Product Image -->
+
+          <div class="main-product-image">
+
+            <img
+              class="img-fluid"
+              [src]="selectedImage()"
+              alt="Product Image">
+
+          </div>
+
+
+          <!-- Thumbnail Images -->
+
+          <div class="thumbnail-container">
+
+            @for (
+              item of photoGallery();
+              track item.id
+            ) {
+
+              <img
+                class="thumbnail-image"
+                [src]="SD_Url.FileUploadPath + item.image"
+                [alt]="item.title || 'Product Image'"
+                (click)="selectImage(item.image)">
+
+            }
+
+          </div>
+
+        </div>
+
+
+        <!-- ================= Product Information ================= -->
+
+        <div class="col-lg-5 offset-lg-1">
+
+          <div class="s_product_text">
+
+            <h3>
+              {{ product()?.productName }}
+            </h3>
+
+
+            <h2>
+              ${{ product()?.productSellingPrice?.toFixed(2) }}
+            </h2>
+
+
+            <ul class="list">
+
+              <li>
+
+                <a
+                  class="active"
+                  href="#"
+                  (click)="$event.preventDefault()">
+
+                  <span>Category</span> :
+
+                  {{ product()?.shopSubCategory?.shopSubCategoryName }}
+
+                </a>
+
+              </li>
+
+
+              <li>
+
+                <a
+                  href="#"
+                  (click)="$event.preventDefault()">
+
+                  <span>Availability</span> :
+
+                  {{
+                    (product()?.productQuantity ?? 0) > 0
+                      ? 'In Stock'
+                      : 'Out of Stock'
+                  }}
+
+                </a>
+
+              </li>
+
+            </ul>
+
+
+            <p>
+              {{ product()?.propertyShortDescription }}
+            </p>
+
+
+            <!-- ================= Quantity ================= -->
+
+            <div class="product_count">
+
+              <label for="sst">
+                Quantity:
+              </label>
+
+
+              <input
+                readonly
+                type="text"
+                name="qty"
+                id="sst"
+                maxlength="12"
+                [value]="productCount()"
+                title="Quantity:"
+                class="input-text qty">
+
+
+              <button
+                class="increase items-count"
+                type="button"
+                (click)="handleProductCount('in')">
+
+                <i class="lnr lnr-chevron-up"></i>
+
+              </button>
+
+
+              <button
+                class="reduced items-count"
+                type="button"
+                (click)="handleProductCount('de')">
+
+                <i class="lnr lnr-chevron-down"></i>
+
+              </button>
+
+            </div>
+
+
+            <!-- ================= Cart ================= -->
+
+            <div class="card_area d-flex align-items-center">
+
+              <button
+                type="button"
+                class="primary-btn"
+                (click)="handleCart()">
+
+                Add to Cart
+
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- ================= Product Description Area ================= -->
+
+  <section class="product_description_area">
+
+    <div class="container">
+
+
+      <!-- ================= Tabs ================= -->
+
+      <ul
+        class="nav nav-tabs"
+        id="myTab"
+        role="tablist">
+
+
+        <li class="nav-item">
+
+          <a
+            class="nav-link active"
+            id="home-tab"
+            data-toggle="tab"
+            href="#home"
+            role="tab"
+            aria-controls="home"
+            aria-selected="true">
+
+            Description
+
+          </a>
+
+        </li>
+
+
+        <li class="nav-item">
+
+          <a
+            class="nav-link"
+            id="profile-tab"
+            data-toggle="tab"
+            href="#profile"
+            role="tab"
+            aria-controls="profile"
+            aria-selected="false">
+
+            Specification
+
+          </a>
+
+        </li>
+
+
+        <li class="nav-item">
+
+          <a
+            class="nav-link"
+            id="review-tab"
+            data-toggle="tab"
+            href="#review"
+            role="tab"
+            aria-controls="review"
+            aria-selected="false">
+
+            Reviews
+
+          </a>
+
+        </li>
+
+      </ul>
+
+
+      <!-- ================= Tab Content ================= -->
+
+      <div
+        class="tab-content"
+        id="myTabContent">
+
+
+        <!-- ================= Description ================= -->
+
+        <div
+          class="tab-pane fade show active"
+          id="home"
+          role="tabpanel"
+          aria-labelledby="home-tab">
+
+          <div
+            [innerHTML]="product()?.propertyDescription ?? ''">
+          </div>
+
+        </div>
+
+
+        <!-- ================= Specification ================= -->
+
+        <div
+          class="tab-pane fade"
+          id="profile"
+          role="tabpanel"
+          aria-labelledby="profile-tab">
+
+
+          <div class="table-responsive">
+
+            <table class="table">
+
+              <tbody>
+
+                <tr>
+
+                  <td>
+                    <h5>Width</h5>
+                  </td>
+
+                  <td>
+                    <h5>
+                      {{ product()?.productWidth }} mm
+                    </h5>
+                  </td>
+
+                </tr>
+
+
+                <tr>
+
+                  <td>
+                    <h5>Height</h5>
+                  </td>
+
+                  <td>
+                    <h5>
+                      {{ product()?.productHeight }} mm
+                    </h5>
+                  </td>
+
+                </tr>
+
+
+                <tr>
+
+                  <td>
+                    <h5>Depth</h5>
+                  </td>
+
+                  <td>
+                    <h5>
+                      {{ product()?.productDepth }} mm
+                    </h5>
+                  </td>
+
+                </tr>
+
+
+                <tr>
+
+                  <td>
+                    <h5>Weight</h5>
+                  </td>
+
+                  <td>
+                    <h5>
+                      {{ product()?.productWeight }} gm
+                    </h5>
+                  </td>
+
+                </tr>
+
+
+                <tr>
+
+                  <td>
+                    <h5>Quality checking</h5>
+                  </td>
+
+                  <td>
+                    <h5>
+                      {{
+                        product()?.productQualityChecking
+                          ? 'True'
+                          : 'False'
+                      }}
+                    </h5>
+                  </td>
+
+                </tr>
+
+
+                <tr>
+
+                  <td>
+                    <h5>Freshness Duration</h5>
+                  </td>
+
+                  <td>
+                    <h5>
+                      {{ product()?.productFreshnessDuration }} days
+                    </h5>
+                  </td>
+
+                </tr>
+
+
+                <tr>
+
+                  <td>
+                    <h5>When packeting</h5>
+                  </td>
+
+                  <td>
+                    <h5>
+                      {{ product()?.productWhenPacketing }}
+                    </h5>
+                  </td>
+
+                </tr>
+
+
+                <tr>
+
+                  <td>
+                    <h5>Each Box contains</h5>
+                  </td>
+
+                  <td>
+                    <h5>
+                      {{ product()?.productEachBoxContains }} pcs
+                    </h5>
+                  </td>
+
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+        </div>
+
+
+        <!-- ================= Reviews ================= -->
+
+        <div
+          class="tab-pane fade"
+          id="review"
+          role="tabpanel"
+          aria-labelledby="review-tab">
+
+
+          <div class="row">
+
+
+            <!-- ================= Existing Reviews ================= -->
+
+            <div class="col-lg-6">
+
+              <div class="row total_rate">
+
+
+                <div class="col-6">
+
+                  <div class="box_total">
+
+                    <h5>Overall</h5>
+
+                    <h4>
+                      {{ overAllRating().toFixed(1) }}
+                    </h4>
+
+                    <h6>
+                      ({{ productRatings().length }} Reviews)
+                    </h6>
+
+                  </div>
+
+                </div>
+
+
+                <div class="col-6">
+
+                  <div class="rating_list">
+
+                    <h3>
+                      Based on
+                      {{ productRatings().length }}
+                      Reviews
+                    </h3>
+
+
+                    <ul class="list">
+
+                      <li>
+
+                        <a
+                          href="#"
+                          (click)="$event.preventDefault()">
+
+                          5 Star
+
+                          <i class="fa fa-star"></i>
+                          <i class="fa fa-star"></i>
+                          <i class="fa fa-star"></i>
+                          <i class="fa fa-star"></i>
+                          <i class="fa fa-star"></i>
+
+                        </a>
+
+                      </li>
+
+
+                      <li>
+
+                        <a
+                          href="#"
+                          (click)="$event.preventDefault()">
+
+                          4 Star
+
+                          <i class="fa fa-star"></i>
+                          <i class="fa fa-star"></i>
+                          <i class="fa fa-star"></i>
+                          <i class="fa fa-star"></i>
+                          <i class="fa fa-star"></i>
+
+                        </a>
+
+                      </li>
+
+
+                      <li>
+
+                        <a
+                          href="#"
+                          (click)="$event.preventDefault()">
+
+                          3 Star
+
+                          <i class="fa fa-star"></i>
+                          <i class="fa fa-star"></i>
+                          <i class="fa fa-star"></i>
+                          <i class="fa fa-star"></i>
+                          <i class="fa fa-star"></i>
+
+                        </a>
+
+                      </li>
+
+
+                      <li>
+
+                        <a
+                          href="#"
+                          (click)="$event.preventDefault()">
+
+                          2 Star
+
+                          <i class="fa fa-star"></i>
+                          <i class="fa fa-star"></i>
+                          <i class="fa fa-star"></i>
+                          <i class="fa fa-star"></i>
+                          <i class="fa fa-star"></i>
+
+                        </a>
+
+                      </li>
+
+
+                      <li>
+
+                        <a
+                          href="#"
+                          (click)="$event.preventDefault()">
+
+                          1 Star
+
+                          <i class="fa fa-star"></i>
+                          <i class="fa fa-star"></i>
+                          <i class="fa fa-star"></i>
+                          <i class="fa fa-star"></i>
+                          <i class="fa fa-star"></i>
+
+                        </a>
+
+                      </li>
+
+                    </ul>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+
+              <!-- ================= Review List ================= -->
+
+              <div class="review_list">
+
+                @for (
+                  item of productRatings();
+                  track $index
+                ) {
+
+                  <div class="review_item">
+
+                    <div class="media">
+
+                      <div class="d-flex">
+
+                        <img
+                          src="/img/blog/user.png"
+                          alt="">
+
+                      </div>
+
+
+                      <div class="media-body">
+
+                        <h4>
+                          {{ item.senderName }}
+                        </h4>
+
+
+                        @for (
+                          star of [1, 2, 3, 4, 5];
+                          track star
+                        ) {
+
+                          <i
+                            class="fa fa-star"
+                            [class.checked]="
+                              star <= (item.rating ?? 0)
+                            ">
+                          </i>
+
+                        }
+
+                      </div>
+
+                    </div>
+
+
+                    <p>
+                      {{ item.message }}
+                    </p>
+
+                  </div>
+
+                }
+
+              </div>
+
+            </div>
+
+
+            <!-- ================= Add Review ================= -->
+
+            <div class="col-lg-6">
+
+              <div class="review_box">
+
+                <h4>Add a Review</h4>
+
+
+                <form
+                  [formGroup]="reviewForm"
+                  (ngSubmit)="submitReview()"
+                  class="row contact_form">
+
+
+                  <!-- Rating -->
+
+                  <div class="col-md-12">
+
+                    <div class="form-group">
+
+                      Your Rating:
+
+                      <ul class="list">
+
+                        @for (
+                          star of [1, 2, 3, 4, 5];
+                          track star
+                        ) {
+
+                          <li>
+
+                            <i
+                              class="fa fa-star"
+                              [class.checked]="productRating() >= star"
+                              (click)="handleProductRating(star)">
+                            </i>
+
+                          </li>
+
+                        }
+
+                      </ul>
+
+
+                      @if (
+                        productRating() === 0 &&
+                        error() === 'Select Rating'
+                      ) {
+
+                        <p
+                          class="text-danger"
+                          style="margin-bottom: 0px">
+
+                          Select Rating
+
+                        </p>
+
+                      }
+
+                    </div>
+
+                  </div>
+
+
+                  <!-- Full Name -->
+
+                  <div class="col-md-12">
+
+                    <div class="form-group">
+
+                      <input
+                        type="text"
+                        class="form-control"
+                        id="fullName"
+                        formControlName="fullName"
+                        placeholder="Name">
+
+
+                      @if (
+                        reviewForm.controls.fullName.touched &&
+                        reviewForm.controls.fullName.hasError('required')
+                      ) {
+
+                        <p
+                          class="text-danger"
+                          style="margin-bottom: 0px">
+
+                          Full Name Required
+
+                        </p>
+
+                      }
+
+                    </div>
+
+                  </div>
+
+
+                  <!-- Email -->
+
+                  <div class="col-md-12">
+
+                    <div class="form-group">
+
+                      <input
+                        type="email"
+                        class="form-control"
+                        id="email"
+                        formControlName="emailId"
+                        placeholder="Enter email address">
+
+
+                      @if (
+                        reviewForm.controls.emailId.touched &&
+                        reviewForm.controls.emailId.hasError('required')
+                      ) {
+
+                        <p
+                          class="text-danger"
+                          style="margin-bottom: 0px">
+
+                          Email Id Required
+
+                        </p>
+
+                      }
+
+
+                      @if (
+                        reviewForm.controls.emailId.touched &&
+                        reviewForm.controls.emailId.hasError('email')
+                      ) {
+
+                        <p
+                          class="text-danger"
+                          style="margin-bottom: 0px">
+
+                          Enter a valid email address
+
+                        </p>
+
+                      }
+
+                    </div>
+
+                  </div>
+
+
+                  <!-- Phone -->
+
+                  <div class="col-md-12">
+
+                    <div class="form-group">
+
+                      <input
+                        type="text"
+                        class="form-control"
+                        id="phoneNumber"
+                        formControlName="phoneNumber"
+                        placeholder="Phone number">
+
+
+                      @if (
+                        reviewForm.controls.phoneNumber.touched &&
+                        reviewForm.controls.phoneNumber.hasError('required')
+                      ) {
+
+                        <p
+                          class="text-danger"
+                          style="margin-bottom: 0px">
+
+                          Phone Number Required
+
+                        </p>
+
+                      }
+
+                    </div>
+
+                  </div>
+
+
+                  <!-- Message -->
+
+                  <div class="col-md-12">
+
+                    <div class="form-group">
+
+                      <textarea
+                        class="form-control mb-10"
+                        rows="5"
+                        formControlName="message"
+                        placeholder="Message">
+                      </textarea>
+
+
+                      @if (
+                        reviewForm.controls.message.touched &&
+                        reviewForm.controls.message.hasError('required')
+                      ) {
+
+                        <p
+                          class="text-danger"
+                          style="margin-bottom: 0px">
+
+                          Message Required
+
+                        </p>
+
+                      }
+
+                    </div>
+
+                  </div>
+
+
+                  <!-- Submit -->
+
+                  <div class="col-md-12 text-right">
+
+                    <button
+                      type="submit"
+                      class="primary-btn">
+
+                      Submit Now
+
+                    </button>
+
+                  </div>
+
+                </form>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+}

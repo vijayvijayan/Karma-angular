@@ -1,0 +1,278 @@
+@if (loading()) {
+
+  <app-main-loader></app-main-loader>
+
+} @else {
+
+  <app-bread-crumbs
+    [article]="article()">
+  </app-bread-crumbs>
+
+
+  <section class="order_details section_gap">
+
+    <div class="container">
+
+      <h3 class="title_confirmation">
+        Thank you. Your order has been received.
+      </h3>
+
+
+      <!-- Order / Billing / Shipping Information -->
+
+      <div class="row order_d_inner">
+
+        <!-- Order Info -->
+
+        <div class="col-lg-4">
+
+          <div class="details_item">
+
+            <h4>Order Info</h4>
+
+            <ul class="list">
+
+              <li>
+                <a href="#">
+                  <span>Order number</span> :
+                  {{ orderData()?.orderHeader?.id }}
+                </a>
+              </li>
+
+              <li>
+                <a href="#">
+                  <span>Date</span> :
+
+                  @if (orderData()?.orderHeader?.orderDate) {
+                    {{
+                      orderData()?.orderHeader?.orderDate
+                      | date:'dd/MM/yyyy'
+                    }}
+                  }
+
+                </a>
+              </li>
+
+              <li>
+                <a href="#">
+                  <span>Total</span> :
+
+                  USD
+                  {{
+                    orderData()?.orderHeader?.finalOrderTotal
+                    | number:'1.2-2'
+                  }}
+
+                </a>
+              </li>
+
+              <li>
+                <a href="#">
+                  <span>Payment method</span> :
+                  Online
+                </a>
+              </li>
+
+            </ul>
+
+          </div>
+
+        </div>
+
+
+        <!-- Billing Address -->
+
+        <div class="col-lg-4">
+
+          <div class="details_item">
+
+            <h4>Billing Address</h4>
+
+            <ul class="list">
+
+              <li>
+                <a href="#">
+                  <span>Street</span> :
+                  {{ orderData()?.orderHeader?.streetAddress }}
+                </a>
+              </li>
+
+              <li>
+                <a href="#">
+                  <span>City</span> :
+                  {{ orderData()?.orderHeader?.city }}
+                </a>
+              </li>
+
+              <li>
+                <a href="#">
+                  <span>Country</span> :
+                  {{
+                    orderData()?.orderHeader?.state?.country?.countryName
+                  }}
+                </a>
+              </li>
+
+              <li>
+                <a href="#">
+                  <span>Postcode</span> :
+                  {{ orderData()?.orderHeader?.postalCode }}
+                </a>
+              </li>
+
+            </ul>
+
+          </div>
+
+        </div>
+
+
+        <!-- Shipping Address -->
+
+        <div class="col-lg-4">
+
+          <div class="details_item">
+
+            <h4>Shipping Address</h4>
+
+            <ul class="list">
+
+              <li>
+                <a href="#">
+                  <span>Street</span> :
+                  {{ orderData()?.orderHeader?.streetAddress }}
+                </a>
+              </li>
+
+              <li>
+                <a href="#">
+                  <span>City</span> :
+                  {{ orderData()?.orderHeader?.city }}
+                </a>
+              </li>
+
+              <li>
+                <a href="#">
+                  <span>Country</span> :
+                  {{
+                    orderData()?.orderHeader?.state?.country?.countryName
+                  }}
+                </a>
+              </li>
+
+              <li>
+                <a href="#">
+                  <span>Postcode</span> :
+                  {{ orderData()?.orderHeader?.postalCode }}
+                </a>
+              </li>
+
+            </ul>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- Order Details -->
+
+      <div class="order_details_table">
+
+        <h2>Order Details</h2>
+
+        <div class="table-responsive">
+
+          <table class="table">
+
+            <thead>
+
+              <tr>
+                <th scope="col">
+                  Product
+                </th>
+
+                <th scope="col">
+                  Quantity
+                </th>
+
+                <th scope="col">
+                  Total
+                </th>
+              </tr>
+
+            </thead>
+
+
+            <tbody>
+
+              @for (
+                item of orderData()?.shopProductList ?? [];
+                track $index
+              ) {
+
+                <tr>
+
+                  <td>
+                    <p>
+                      {{ item.productName }}
+                    </p>
+                  </td>
+
+                  <td>
+                    <h5>
+                      x {{ item.count }}
+                    </h5>
+                  </td>
+
+                  <td>
+                    <p>
+                      $
+                      {{
+                        item.price
+                        | number:'1.2-2'
+                      }}
+                    </p>
+                  </td>
+
+                </tr>
+
+              }
+
+
+              <!-- Total -->
+
+              <tr>
+
+                <td>
+                  <h4>Total</h4>
+                </td>
+
+                <td></td>
+
+                <td>
+                  <p>
+                    $
+                    {{
+                      orderData()?.orderHeader?.finalOrderTotal
+                      | number:'1.2-2'
+                    }}
+                  </p>
+                </td>
+
+              </tr>
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+}

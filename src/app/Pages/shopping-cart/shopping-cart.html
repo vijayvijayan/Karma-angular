@@ -1,0 +1,186 @@
+<app-main-loader *ngIf="loading()"></app-main-loader>
+
+@if (!loading()) {
+
+  <app-bread-crumbs [article]="article()"></app-bread-crumbs>
+
+  <section class="cart_area">
+    <div class="container">
+      <div class="cart_inner">
+
+        @if (cartProducts().length > 0) {
+
+          <div class="table-responsive">
+
+            <table class="table">
+
+              <thead>
+                <tr>
+                  <th>Product</th>
+                  <th>Price</th>
+                  <th>Quantity</th>
+                  <th>Total</th>
+                  <th></th>
+                </tr>
+              </thead>
+
+              <tbody>
+
+                @for (item of cartProducts(); track item.shopProductId) {
+
+                  <tr>
+
+                    <td>
+                      <div class="media">
+
+                        <div class="d-flex">
+                          <img
+                            [src]="SD_Url.FileUploadPath + item.productImage"
+                            style="width: 150px; height: 100px"
+                            alt="">
+                        </div>
+
+                        <div class="media-body">
+                          <p>{{ item.productName }}</p>
+                        </div>
+
+                      </div>
+                    </td>
+
+                    <td>
+                      <h5>
+                        ${{ (item.productSellingPrice ?? 0).toFixed(2) }}
+                      </h5>
+                    </td>
+
+                    <td>
+
+                      <div class="product_count">
+
+                        <input
+                          type="text"
+                          name="qty"
+                          [value]="item.tempProductRequestedQuantity"
+                          title="Quantity:"
+                          class="input-text qty">
+
+                        <button
+                          class="increase items-count"
+                          type="button">
+                          <i class="lnr lnr-chevron-up"></i>
+                        </button>
+
+                        <button
+                          class="reduced items-count"
+                          type="button">
+                          <i class="lnr lnr-chevron-down"></i>
+                        </button>
+
+                      </div>
+
+                    </td>
+
+                    <td>
+                      <h5>
+                        ${{
+                          (
+                            (item.productSellingPrice ?? 0) *
+                            (item.tempProductRequestedQuantity ?? 0)
+                          ).toFixed(2)
+                        }}
+                      </h5>
+                    </td>
+
+                    <td>
+
+                      <button
+                        type="button"
+                        class="btn btn-outline-danger Delete"
+                        (click)="removeItem(item.shopProductId)">
+
+                        <i
+                          class="fa fa-trash"
+                          aria-hidden="true">
+                        </i>
+
+                      </button>
+
+                    </td>
+
+                  </tr>
+
+                }
+
+                <tr>
+
+                  <td></td>
+                  <td></td>
+
+                  <td>
+                    <h5>Subtotal</h5>
+                  </td>
+
+                  <td>
+                    <h5>
+                      ${{ getTotalPrice().toFixed(2) }}
+                    </h5>
+                  </td>
+
+                  <td></td>
+
+                </tr>
+
+                <tr class="out_button_area">
+
+                  <td></td>
+                  <td></td>
+                  <td></td>
+
+                  <td colspan="2">
+
+                    <div class="checkout_btn_inner d-flex align-items-center">
+
+                      <a
+                        routerLink="/ShopProduct"
+                        class="gray_btn">
+                        Continue Shopping
+                      </a>
+
+                      <a
+                        routerLink="/checkout"
+                        class="primary-btn">
+                        Proceed to checkout
+                      </a>
+
+                    </div>
+
+                  </td>
+
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+        }
+        @else {
+
+          <h3>
+            Your cart is empty.
+
+            <a routerLink="/shopproduct">
+              Click here
+            </a>
+
+            to continue shopping.
+          </h3>
+
+        }
+
+      </div>
+    </div>
+  </section>
+
+}

@@ -1,0 +1,113 @@
+@if (orderStatus() === SD_Status.StatusOrderPlaced) {
+
+  <div class="progress-container">
+
+    <div class="progress-line"></div>
+
+    <div class="progress-step completed">
+      <div class="circle">✓</div>
+      <p>Order Placed</p>
+    </div>
+
+    <div class="progress-step">
+      <div class="circle"></div>
+      <p>Processing</p>
+    </div>
+
+    <div class="progress-step">
+      <div class="circle"></div>
+      <p>Shipped</p>
+    </div>
+
+    <div class="progress-step">
+      <div class="circle"></div>
+      <p>Delivered</p>
+    </div>
+
+  </div>
+
+} @else if (orderStatus() === SD_Status.StatusProcessing) {
+
+  <div class="progress-container">
+
+    <div class="progress-line"></div>
+
+    <div class="progress-step completed">
+      <div class="circle">✓</div>
+      <p>Order Placed</p>
+    </div>
+
+    <div class="progress-step completed">
+      <div class="circle">✓</div>
+      <p>Processing</p>
+    </div>
+
+    <div class="progress-step">
+      <div class="circle"></div>
+      <p>Shipped</p>
+    </div>
+
+    <div class="progress-step">
+      <div class="circle"></div>
+      <p>Delivered</p>
+    </div>
+
+  </div>
+
+} @else if (orderStatus() === SD_Status.StatusShipped) {
+
+  <div class="progress-container">
+
+    <div class="progress-line"></div>
+
+    <div class="progress-step completed">
+      <div class="circle">✓</div>
+      <p>Order Placed</p>
+    </div>
+
+    <div class="progress-step completed">
+      <div class="circle">✓</div>
+      <p>Processing</p>
+    </div>
+
+    <div class="progress-step completed">
+      <div class="circle">✓</div>
+      <p>Shipped</p>
+    </div>
+
+    <div class="progress-step">
+      <div class="circle"></div>
+      <p>Delivered</p>
+    </div>
+
+  </div>
+
+} @else {
+
+  <div class="progress-container">
+
+    <div class="progress-line"></div>
+
+    <div class="progress-step completed">
+      <div class="circle">✓</div>
+      <p>Order Placed</p>
+    </div>
+
+    <div class="progress-step completed">
+      <div class="circle">✓</div>
+      <p>Processing</p>
+    </div>
+
+    <div class="progress-step completed">
+      <div class="circle">✓</div>
+      <p>Shipped</p>
+    </div>
+
+    <div class="progress-step completed">
+      <div class="circle">✓</div>
+      <p>Delivered</p>
+    </div>
+
+  </div>
+
+}

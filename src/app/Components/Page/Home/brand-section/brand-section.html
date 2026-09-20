@@ -1,0 +1,11 @@
+<section class="brand-area section_gap">
+		<div class="container">
+			<div class="row">
+				@for (obj of brands(); track obj.brandId) {
+					<a class="col single-img" href="#" [title]="obj.brandName">
+					<img class="img-fluid d-block mx-auto" [src]="SD_Url.FileUploadPath+obj.brandImage">
+				</a>
+				}
+			</div>
+		</div>
+	</section>

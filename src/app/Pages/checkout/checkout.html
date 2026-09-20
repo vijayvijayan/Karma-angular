@@ -1,0 +1,340 @@
+@if (loading()) {
+  <div class="text-center">
+    <app-main-loader></app-main-loader>
+  </div>
+}
+
+@if (!loading()) {
+
+  <app-bread-crumbs [article]="article()"></app-bread-crumbs>
+
+  <section class="checkout_area section_gap">
+    <div class="container">
+
+      @if (error()) {
+        <div class="alert alert-danger">
+          {{ error() }}
+        </div>
+      }
+
+      <form [formGroup]="checkoutForm" (ngSubmit)="submitOrder()">
+
+        <div class="row">
+
+          <!-- Billing Details -->
+          <div class="col-lg-8">
+
+            <h3 class="mb-30">
+              Billing Details
+            </h3>
+
+            <!-- Full Name -->
+            <div class="form-group">
+              <label for="fullName">
+                Full Name
+              </label>
+
+              <input
+                id="fullName"
+                type="text"
+                class="form-control"
+                formControlName="fullName"
+                placeholder="Full Name"
+              >
+
+              @if (
+                checkoutForm.controls.fullName.touched &&
+                checkoutForm.controls.fullName.invalid
+              ) {
+                <p class="text-danger">
+                  Full name is required.
+                </p>
+              }
+            </div>
+
+
+            <!-- Phone Number -->
+            <div class="form-group">
+              <label for="phoneNumber">
+                Phone Number
+              </label>
+
+              <input
+                id="phoneNumber"
+                type="text"
+                class="form-control"
+                formControlName="phoneNumber"
+                placeholder="Phone Number"
+              >
+
+              @if (
+                checkoutForm.controls.phoneNumber.touched &&
+                checkoutForm.controls.phoneNumber.invalid
+              ) {
+                <p class="text-danger">
+                  Phone number is required.
+                </p>
+              }
+            </div>
+
+
+            <!-- Email -->
+            <div class="form-group">
+              <label for="emailAddress">
+                Email Address
+              </label>
+
+              <input
+                id="emailAddress"
+                type="email"
+                class="form-control"
+                formControlName="emailAddress"
+                placeholder="Email Address"
+              >
+
+              @if (
+                checkoutForm.controls.emailAddress.touched &&
+                checkoutForm.controls.emailAddress.invalid
+              ) {
+                <p class="text-danger">
+                  Email address is required.
+                </p>
+              }
+            </div>
+
+
+            <!-- Street -->
+            <div class="form-group">
+              <label for="street">
+                Street Address
+              </label>
+
+              <input
+                id="street"
+                type="text"
+                class="form-control"
+                formControlName="street"
+                placeholder="Street Address"
+              >
+
+              @if (
+                checkoutForm.controls.street.touched &&
+                checkoutForm.controls.street.invalid
+              ) {
+                <p class="text-danger">
+                  Street address is required.
+                </p>
+              }
+            </div>
+
+
+            <!-- Town -->
+            <div class="form-group">
+              <label for="town">
+                Town / City
+              </label>
+
+              <input
+                id="town"
+                type="text"
+                class="form-control"
+                formControlName="town"
+                placeholder="Town / City"
+              >
+
+              @if (
+                checkoutForm.controls.town.touched &&
+                checkoutForm.controls.town.invalid
+              ) {
+                <p class="text-danger">
+                  Town / City is required.
+                </p>
+              }
+            </div>
+
+
+            <!-- Country -->
+            <div class="form-group">
+              <label for="countryId">
+                Country
+              </label>
+
+              <select
+                id="countryId"
+                class="form-control"
+                formControlName="countryId"
+              >
+                <option [ngValue]="null">
+                  Select Country
+                </option>
+
+                @for (country of countries(); track country.id) {
+                  <option [ngValue]="country.id">
+                    {{ country.countryName }}
+                  </option>
+                }
+              </select>
+
+              @if (
+                checkoutForm.controls.countryId.touched &&
+                checkoutForm.controls.countryId.invalid
+              ) {
+                <p class="text-danger">
+                  Country is required.
+                </p>
+              }
+            </div>
+
+
+            <!-- State -->
+            <div class="form-group">
+              <label for="stateId">
+                State
+              </label>
+
+              <select
+                id="stateId"
+                class="form-control"
+                formControlName="stateId"
+              >
+                <option [ngValue]="null">
+                  Select State
+                </option>
+
+                @for (state of states(); track state.stateId) {
+                  <option [ngValue]="state.stateId">
+                    {{ state.stateName }}
+                  </option>
+                }
+              </select>
+
+              @if (
+                checkoutForm.controls.stateId.touched &&
+                checkoutForm.controls.stateId.invalid
+              ) {
+                <p class="text-danger">
+                  State is required.
+                </p>
+              }
+            </div>
+
+
+            <!-- Post Code -->
+            <div class="form-group">
+              <label for="postCode">
+                Postcode / ZIP
+              </label>
+
+              <input
+                id="postCode"
+                type="text"
+                class="form-control"
+                formControlName="postCode"
+                placeholder="Postcode / ZIP"
+              >
+
+              @if (
+                checkoutForm.controls.postCode.touched &&
+                checkoutForm.controls.postCode.invalid
+              ) {
+                <p class="text-danger">
+                  Postcode is required.
+                </p>
+              }
+            </div>
+
+          </div>
+
+
+          <!-- Order Summary -->
+          <div class="col-lg-4">
+
+            <div class="order_box">
+
+              <h2>
+                Your Order
+              </h2>
+
+              <ul class="list">
+
+                <li>
+                  <span>
+                    Product
+                  </span>
+
+                  <span>
+                    Total
+                  </span>
+                </li>
+
+                @for (product of cartProducts(); track product.shopProductId) {
+
+                  <li>
+
+                    <span>
+                      {{ product.productName }}
+
+                      ×
+                      {{ product.tempProductRequestedQuantity }}
+                    </span>
+
+                    <span>
+                      {{
+                        (product.productSellingPrice ?? 0) *
+                        (product.tempProductRequestedQuantity ?? 0)
+                        | currency
+                      }}
+                    </span>
+
+                  </li>
+
+                }
+
+              </ul>
+
+
+              <ul class="list list_2">
+
+                <li>
+                  <span>
+                    Subtotal
+                  </span>
+
+                  <span>
+                    {{ getTotalPrice() | currency }}
+                  </span>
+                </li>
+
+                <li>
+                  <span>
+                    Total
+                  </span>
+
+                  <span>
+                    {{ getTotalPrice() | currency }}
+                  </span>
+                </li>
+
+              </ul>
+
+
+              <button
+                type="submit"
+                class="main_btn"
+                [disabled]="loading()"
+              >
+                Proceed to Payment
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </form>
+
+    </div>
+  </section>
+
+}

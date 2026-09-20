@@ -1,0 +1,418 @@
+@if (loading()) {
+
+  <app-main-loader></app-main-loader>
+
+}
+@else {
+
+  <header class="header_area sticky-header">
+
+    <div class="main_menu">
+
+      <nav class="navbar navbar-expand-lg navbar-light main_box">
+
+        <div class="container">
+
+          <!-- Logo -->
+          <a
+            routerLink="/"
+            class="navbar-brand logo_h">
+
+            <img
+              src="/img/logo.png"
+              alt="logo">
+
+          </a>
+
+
+          <!-- Mobile menu button -->
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-toggle="collapse"
+            data-target="#navbarSupportedContent">
+
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+
+          </button>
+
+
+          <div
+            class="collapse navbar-collapse offset"
+            id="navbarSupportedContent">
+
+
+            <!-- =========================
+                 MAIN MENU
+            ========================== -->
+
+            <ul class="nav navbar-nav menu_nav ml-auto">
+
+              @for (
+                menuItem of menuItems().filter(
+                  item =>
+                    item.parentId === 0 &&
+                    item.linkType !== 'Upper Top Menu'
+                );
+                track menuItem.id
+              ) {
+
+                @if (getSubMenuItems(menuItem.id).length > 0) {
+
+                  <!-- MENU WITH SUBMENU -->
+
+                  <li class="nav-item submenu dropdown">
+
+                    <a
+                      href="#"
+                      class="nav-link dropdown-toggle"
+                      data-toggle="dropdown"
+                      role="button"
+                      aria-haspopup="true"
+                      aria-expanded="false">
+
+                      {{ menuItem.menuName }}
+
+                    </a>
+
+
+                    <ul class="dropdown-menu">
+
+                      @for (
+                        subItem of getSubMenuItems(menuItem.id);
+                        track subItem.id
+                      ) {
+
+                        <li class="nav-item">
+
+                          @if (subItem.linkType === 'external') {
+
+                            @if (subItem.targetType === 'blank') {
+
+                              <a
+                                class="nav-link"
+                                [href]="subItem.link"
+                                target="_blank"
+                                rel="noreferrer">
+
+                                {{ subItem.menuName }}
+
+                              </a>
+
+                            }
+                            @else {
+
+                              <a
+                                class="nav-link"
+                                [routerLink]="subItem.template.toLowerCase()">
+
+                                {{ subItem.menuName }}
+
+                              </a>
+
+                            }
+
+                          }
+                          @else if (subItem.template === 'Article') {
+
+                            <a
+                              class="nav-link"
+                              [routerLink]="[subItem.template.toLowerCase(), subItem.id]">
+
+                              {{ subItem.menuName }}
+
+                            </a>
+
+                          }
+                          @else if (
+                            subItem.template != null &&
+                            subItem.template != 0
+                          ) {
+
+                            <a
+                              class="nav-link"
+                              [routerLink]="['/', subItem.template.toLowerCase()]">
+
+                              {{ subItem.menuName }}
+
+                            </a>
+
+                          }
+                          @else {
+
+                            <a
+                              class="nav-link"
+                              routerLink="/">
+
+                              {{ subItem.menuName }}
+
+                            </a>
+
+                          }
+
+                        </li>
+
+                      }
+
+                    </ul>
+
+                  </li>
+
+                }
+                @else {
+
+                  <!-- MENU WITHOUT SUBMENU -->
+
+                  <li class="nav-item">
+
+                    @if (menuItem.linkType === 'external') {
+
+                      @if (menuItem.targetType === 'blank') {
+
+                        <a
+                          class="nav-link"
+                          [href]="menuItem.link"
+                          target="_blank"
+                          rel="noreferrer">
+
+                          {{ menuItem.menuName }}
+
+                        </a>
+
+                      }
+                      @else {
+
+                        <a
+                          class="nav-link"
+                          [routerLink]="menuItem.template.toLowerCase()">
+
+                          {{ menuItem.menuName }}
+
+                        </a>
+
+                      }
+
+                    }
+                    @else if (menuItem.template === 'Article') {
+
+                      <a
+                        class="nav-link"
+                        [routerLink]="[menuItem.template.toLowerCase(), menuItem.id]">
+
+                        {{ menuItem.menuName }}
+
+                      </a>
+
+                    }
+                    @else if (
+                      menuItem.template != null &&
+                      menuItem.template != 0
+                    ) {
+
+                      <a
+                        class="nav-link"
+                        [routerLink]="['/', menuItem.template.toLowerCase()]">
+
+                        {{ menuItem.menuName }}
+
+                      </a>
+
+                    }
+                    @else {
+
+                      <a
+                        class="nav-link"
+                        routerLink="/">
+
+                        {{ menuItem.menuName }}
+
+                      </a>
+
+                    }
+
+                  </li>
+
+                }
+
+              }
+
+            </ul>
+
+
+            <!-- =========================
+                 USER MENU
+            ========================== -->
+
+            @if (authService.loggedInUser()?.id) {
+
+              <ul
+                class="nav navbar-nav menu_nav"
+                style="margin-left: 40px;">
+
+                <li class="nav-item submenu dropdown">
+
+                  <a
+                    href="#"
+                    class="nav-link dropdown-toggle"
+                    data-toggle="dropdown"
+                    role="button"
+                    aria-haspopup="true"
+                    aria-expanded="false">
+
+                    <span class="ti-user"></span>
+
+                    <span style="margin-left: 3px;">
+                      {{ authService.loggedInUser()?.fullName }}
+                    </span>
+
+                  </a>
+
+
+                  <ul class="dropdown-menu">
+
+                    <!-- <li class="nav-item">
+
+                      <a
+                        routerLink="/MyBlogs"
+                        class="nav-link">
+
+                        My Blogs
+
+                      </a>
+
+                    </li> -->
+
+
+                    <li class="nav-item">
+
+                      <a
+                        routerLink="/login"
+                        class="nav-link"
+                        (click)="handleLogout()">
+
+                        Logout
+
+                      </a>
+
+                    </li>
+
+                  </ul>
+
+                </li>
+
+              </ul>
+
+            }
+            @else {
+
+              <!-- LOGIN -->
+
+              <ul
+                class="nav navbar-nav menu_nav"
+                style="margin-left: 40px;">
+
+                <li class="nav-item">
+
+                  <a
+                    routerLink="/login"
+                    class="nav-link">
+
+                    <span class="ti-user"></span>
+
+                    <span style="margin-left: 3px;">
+                      Login
+                    </span>
+
+                  </a>
+
+                </li>
+
+              </ul>
+
+            }
+
+
+            <!-- =========================
+                 CART
+            ========================== -->
+
+            <ul
+              class="nav navbar-nav menu_nav"
+              style="margin-left: 40px;">
+
+              <li class="nav-item">
+
+                <a
+                  routerLink="/cart"
+                  class="nav-link">
+
+                  <span class="ti-bag"></span>
+
+                  <span style="margin-left: 3px;">
+                    Cart
+                  </span>
+
+                  @if (shoppingCartService.cartItems().length > 0) {
+
+                    <span>
+                      ({{ shoppingCartService.cartItems().length }})
+                    </span>
+
+                  }
+
+                </a>
+
+              </li>
+
+            </ul>
+
+
+          </div>
+
+        </div>
+
+      </nav>
+
+    </div>
+
+
+    <!-- =========================
+         SEARCH BOX
+    ========================== -->
+
+    <div
+      class="search_input"
+      id="search_input_box">
+
+      <div class="container">
+
+        <form class="d-flex justify-content-between">
+
+          <input
+            type="text"
+            class="form-control"
+            id="search_input"
+            placeholder="Search Here">
+
+          <button
+            type="submit"
+            class="btn">
+          </button>
+
+          <span
+            class="lnr lnr-cross"
+            id="close_search"
+            title="Close Search">
+          </span>
+
+        </form>
+
+      </div>
+
+    </div>
+
+  </header>
+
+}

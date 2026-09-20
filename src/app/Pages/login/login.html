@@ -1,0 +1,77 @@
+<app-bread-crumbs [article]="article()"></app-bread-crumbs>
+<section class="login_box_area section_gap">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-6">
+        <div class="login_box_img">
+          <img class="img-fluid" src="/img/login.jpg" alt="" />
+          <div class="hover">
+            <h4>New to our website?</h4>
+            <p>Create an account to start shopping.</p>
+            <a class="primary-btn" routerLink="/register">Create an Account</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="login_form_inner">
+          <h3>Log in to enter</h3>
+          <form class="row login_form" [formGroup]="loginForm"
+            (ngSubmit)="loginUser()">
+            <div class="col-md-12 form-group">
+              <input
+                type="text"
+                class="form-control"
+                formControlName="userName"
+                placeholder="Username"
+                value=""
+              />
+               @if (
+               loginForm.controls.userName.touched &&
+               loginForm.controls.userName.hasError('required')
+              ) {
+
+                <p class="text-danger mb-0">
+                  Username is required
+                </p>
+
+              }
+            </div>
+            <div class="col-md-12 form-group">
+              <input
+                type="password"
+                class="form-control"
+                formControlName="password"
+                placeholder="Password"
+                value=""
+              />
+              <!-- <p class="text-danger" style="display: none; margin-bottom: 0px">Password Required</p> -->
+               @if (
+               loginForm.controls.password.touched &&
+               loginForm.controls.password.hasError('required')
+              ) {
+
+                <p class="text-danger mb-0">
+                  Password is required
+                </p>
+
+              }
+            </div>
+            <!-- <div class="col-md-12 form-group">
+              <div class="creat_account">
+                <input type="checkbox" id="keepLoggedIn" name="keepLoggedIn" /><label
+                  for="keepLoggedIn"
+                  >Keep me logged in</label
+                >
+              </div>
+            </div> -->
+            <div class="col-md-12 form-group">
+              <button type="submit" class="primary-btn">Log In</button>
+              <!-- <a href="#">Forgot Password?</a> -->
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

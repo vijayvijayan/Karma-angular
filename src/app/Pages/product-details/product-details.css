@@ -1,0 +1,22 @@
+.main-product-image {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.main-product-image img {
+  max-width: 100%;
+  height: auto;
+}
+
+.thumbnail-container {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.thumbnail-image {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  cursor: pointer;
+}

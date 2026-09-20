@@ -1,0 +1,150 @@
+<app-bread-crumbs [article]="article()"></app-bread-crumbs>
+
+@if (loading()) {
+
+  <app-main-loader></app-main-loader>
+
+} @else {
+
+  <section class="blog_categorie_area">
+    <div class="container">
+      <div class="row">
+
+        @for (item of blogTypes(); track item.blogTypeId) {
+
+          <div
+            class="col-lg-4"
+            (click)="handleFilterWithBlogType(item.blogTypeId ?? 0)">
+
+            <div class="categories_post">
+
+              <img
+                [src]="SD_Url.FileUploadPath + item.blogTypeImage"
+                alt="post">
+
+              <div class="categories_details">
+
+                <div class="categories_text">
+
+                  <a href="#">
+                    <h5>{{ item.blogTypeName }}</h5>
+                  </a>
+
+                  <div class="border_line"></div>
+
+                  <p>
+                    {{ item.blogTypeSubTitle }}
+                  </p>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        }
+
+      </div>
+    </div>
+  </section>
+
+
+  <section class="blog_area">
+
+    <div class="container">
+
+      <div class="row">
+
+        <div class="col-lg-12">
+
+          <div class="blog_left_sidebar">
+
+            @for (item of blogs(); track item.blogId) {
+
+              <app-blog-card
+                [blogItem]="item">
+              </app-blog-card>
+
+            }
+
+
+            <nav class="blog-pagination justify-content-center d-flex">
+
+              <ul class="pagination">
+
+                <!-- Previous -->
+
+                <li
+                  class="page-item"
+                  [class.disabled]="page() === 1">
+
+                  <button
+                    class="page-link"
+                    type="button"
+                    (click)="previousPage()"
+                    [disabled]="page() === 1">
+
+                    <span class="lnr lnr-chevron-left"></span>
+
+                  </button>
+
+                </li>
+
+
+                <!-- Page numbers -->
+
+                @for (p of getPages(); track p) {
+
+                  <li
+                    class="page-item"
+                    [class.active]="p === page()">
+
+                    <button
+                      class="page-link"
+                      type="button"
+                      (click)="goToPage(p)">
+
+                      {{ p.toString().padStart(2, '0') }}
+
+                    </button>
+
+                  </li>
+
+                }
+
+
+                <!-- Next -->
+
+                <li
+                  class="page-item"
+                  [class.disabled]="page() === totalPages()">
+
+                  <button
+                    class="page-link"
+                    type="button"
+                    (click)="nextPage()"
+                    [disabled]="page() === totalPages()">
+
+                    <span class="lnr lnr-chevron-right"></span>
+
+                  </button>
+
+                </li>
+
+              </ul>
+
+            </nav>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+}
