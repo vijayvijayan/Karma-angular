@@ -22,6 +22,7 @@ import { blogTypeModel } from "./blog-type-model";
 import { stateModel } from "./state-model";
 import { OrderHeaderModel } from "./order-header-model";
 import { orderDetailsModel } from "./order-details-model";
-export type{stateModel,OrderHeaderModel,orderDetailsModel, blogModel,blogTypeModel,dealProductModel,dealModel,LoginRequestDTO,RegisterRequestDTO,userModel,ShopProductPaginationParams,countryModel,studentModel
+import { homePageBannerModel } from "./home-page-banner-model";
+export type{homePageBannerModel,stateModel,OrderHeaderModel,orderDetailsModel, blogModel,blogTypeModel,dealProductModel,dealModel,LoginRequestDTO,RegisterRequestDTO,userModel,ShopProductPaginationParams,countryModel,studentModel
     ,brandModel,shopProductModel,shopCategoryModel,shopSubCategoryModel
     ,menuModel,articleNewModel,contactModel,shopProductPaginationResponse,photoGalleryModel,shoppingCartModel,ShopProductRatingRequestDTO}

@@ -71,29 +71,29 @@ export class Header implements OnInit {
       }
 
       // Hide search box initially
-      $('#search_input_box').hide();
+      // $('#search_input_box').hide();
 
       // Sticky header
       $('.sticky-header').sticky();
 
       // Search
-      $('#search')
-        .off('click')
-        .on('click', () => {
+      // $('#search')
+      //   .off('click')
+      //   .on('click', () => {
 
-          $('#search_input_box').slideToggle();
-          $('#search_input').focus();
+      //     $('#search_input_box').slideToggle();
+      //     $('#search_input').focus();
 
-        });
+      //   });
 
       // Close search
-      $('#close_search')
-        .off('click')
-        .on('click', () => {
+      // $('#close_search')
+      //   .off('click')
+      //   .on('click', () => {
 
-          $('#search_input_box').slideUp(500);
+      //     $('#search_input_box').slideUp(500);
 
-        });
+      //   });
 
       // Dropdown hover
       $('.navbar-nav li.dropdown')

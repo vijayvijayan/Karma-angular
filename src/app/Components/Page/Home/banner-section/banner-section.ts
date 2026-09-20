@@ -1,39 +1,78 @@
-import { Component,AfterViewInit } from '@angular/core';
-
-declare var $:any;
+import { AfterViewInit, Component, OnInit, signal } from '@angular/core';
+import { HomePageBannerApi } from '../../../../Apis/home-page-banner-api';
+import { homePageBannerModel } from '../../../../Interface';
+import { SD_Url } from '../../../../../Utility/SD';
+import { MainLoader } from '../../main-loader/main-loader';
 
 @Component({
-  imports: [],
   selector: 'app-banner-section',
-  styleUrl: './banner-section.css',
+  imports: [MainLoader],
   templateUrl: './banner-section.html',
+  styleUrl: './banner-section.css'
 })
-export class BannerSection implements AfterViewInit {
- ngAfterViewInit(): void {
+export class BannerSection implements OnInit {
 
-    if ($('.active-banner-slider').hasClass('owl-loaded')) {
-      $('.active-banner-slider')
-        .trigger('destroy.owl.carousel')
-        .removeClass('owl-loaded');
+  banners = signal<homePageBannerModel[]>([]);
+  loading = signal(true);
 
-      $('.active-banner-slider')
-        .find('.owl-stage-outer')
-        .children()
-        .unwrap();
-    }
+  SD_Url = SD_Url;
 
-    $('.active-banner-slider').owlCarousel({
-      items: 1,
-      autoplay: false,
-      autoplayTimeout: 5000,
-      loop: true,
-      nav: true,
-      navText: [
-        "<img src='img/banner/prev.png'>",
-        "<img src='img/banner/next.png'>"
-      ],
-      dots: false
-    });
+  constructor(
+    private homePageBannerApi: HomePageBannerApi
+  ) {}
 
+  ngOnInit(): void {
+    this.getHomePageBanners();
   }
+
+//   ngAfterViewInit(): void {
+//   this.initializeCarousel();
+// }
+
+private initializeCarousel(): void {
+  const $ = (window as any).$;
+
+  if (!$) {
+    return;
+  }
+
+  const $slider = $('.active-banner-slider');
+
+  if ($slider.length === 0) {
+    return;
+  }
+
+  if ($slider.hasClass('owl-loaded')) {
+    $slider.trigger('destroy.owl.carousel');
+  }
+
+  $slider.owlCarousel({
+    items: 1,
+    loop: true,
+    autoplay: false,
+    nav: true,
+    navText: [
+      "<img src='img/banner/prev.png'>",
+      "<img src='img/banner/next.png'>"
+    ],
+    dots: false
+  });
+}
+
+  getHomePageBanners(): void {
+  this.homePageBannerApi.getHomePageBanners().subscribe({
+    next: (response) => {
+      this.banners.set(response.result ?? []);
+      this.loading.set(false);
+
+      setTimeout(() => {
+        this.initializeCarousel();
+      });
+    },
+    error: (error) => {
+      console.error('Error loading homepage banners:', error);
+      this.loading.set(false);
+    }
+  });
+}
 }
